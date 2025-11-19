@@ -142,3 +142,19 @@ a, nav {
 #smooth-wrapper, #smooth-content {
     height: auto !important;
 }
+/* Blur effect when zoomed + panned */
+.swiper.blurred .swiper-zoom-container img {
+  filter: blur(8px);
+  transition: filter 0.3s ease;
+}
+/* Ensure group-hover works on touch devices (optional) */
+@layer utilities {
+  .group:hover .group-hover\:blur-sm {
+    filter: blur(8px);
+  }
+}
+
+/* Smooth blur transition */
+.transition-all {
+  transition: all 0.3s ease;
+}

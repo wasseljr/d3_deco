@@ -8,12 +8,12 @@ export default function FAQsTwo() {
     {
       id: 'item-1',
       question: 'How long does shipping take?',
-      answer: 'Standard shipping takes 3-5 business days, depending on your location. Express shipping options are available at checkout for 1-2 business day delivery.',
+      answer: 'Standard shipping takes 2-3 business days, depending on your location. Express shipping options are available at checkout for 1-2 business day delivery.',
     },
     {
       id: 'item-2',
       question: 'What payment methods do you accept?',
-      answer: 'We accept all major credit cards (Visa, Mastercard, American Express), PayPal, Apple Pay, and Google Pay. For enterprise customers, we also offer invoicing options.',
+      answer: 'We accept all major credit cards (Baridimob, CIB , Cash), . For enterprise customers, we also offer invoicing options.',
     },
     {
       id: 'item-3',
@@ -23,7 +23,7 @@ export default function FAQsTwo() {
     {
       id: 'item-4',
       question: 'Do you ship internationally?',
-      answer: 'Yes, we ship to over 50 countries worldwide. International shipping typically takes 7-14 business days. Additional customs fees may apply depending on your country’s import regulations.',
+      answer: 'No, but we plan to ship to over 50 countries worldwide. International shipping typically takes 7-14 business days. Additional customs fees may apply depending on your country’s import regulations.',
     },
     {
       id: 'item-5',
@@ -33,7 +33,7 @@ export default function FAQsTwo() {
   ];
 
   return (
-    <section id ="faqs2" className="py-12 md:py-24">
+    <section  className="py-12 md:py-24">
       <div className="mx-auto max-w-5xl px-4 md:px-6">
         <div className="mx-auto max-w-xl text-center">
           <h2 className="text-balance text-3xl font-bold md:text-4xl lg:text-5xl">

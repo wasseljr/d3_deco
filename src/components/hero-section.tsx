@@ -70,10 +70,6 @@ export default function HeroSection() {
   const [visibleImages, setVisibleImages] = useState(initialImages);
   const [isLastSlide, setIsLastSlide] = useState(false);
 
-  /* --------------------------------------------------------------
-     1. Load more images as we swipe
-     2. Detect when we are on the very last slide → show button
-  -------------------------------------------------------------- */
   useEffect(() => {
     const loadMoreImages = () => {
       const swiper = swiperRef.current?.swiper;
@@ -188,7 +184,7 @@ export default function HeroSection() {
           </div>
 
           
-          <div className="mask-b-from-80% relative mt-8 overflow-hidden px-2 sm:mt-12 md:mt-20">
+          <div className="mask-b-from-95% relative mt-8 overflow-hidden px-2 sm:mt-12 md:mt-20">
             <div className="mx-auto max-w-6xl">
               <div className="inset-shadow-2xs ring-background dark:inset-shadow-white/20 bg-background relative overflow-hidden rounded-2xl border p-4 shadow-lg shadow-zinc-950/15 ring-1">
                 <Swiper
@@ -209,7 +205,7 @@ export default function HeroSection() {
                           alt={`Hero image ${index + 1}`}
                           fill
                           loading={index === 0 ? undefined : 'lazy'}
-                          quality={80}
+                          quality={60}
                           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                           placeholder="blur"
                           blurDataURL="/images/placeholder.jpg"

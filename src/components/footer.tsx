@@ -4,7 +4,7 @@ import Link from 'next/link'
 const links = [
     {
         title: 'what we do',
-        href: 'Ourwork',
+        href: '/gallery',
     },
     {
         title: 'Customers',
@@ -16,12 +16,13 @@ const links = [
     },
     {
         title: 'location',
-        href: '#',
+        href: 'https://maps.app.goo.gl/QuDqxdFKAHrnNRjJ6',
     },
 ]
 
 export default function FooterSection() {
     return (
+        <section id="footer">
         <footer className="py-8 md:py-12">
             <div className="mx-auto max-w-5xl px-6">
                 <Link
@@ -117,5 +118,6 @@ export default function FooterSection() {
                 <span className="text-muted-foreground block text-center text-sm"> © {new Date().getFullYear()} D3-Déco, All rights reserved</span>
             </div>
         </footer>
+        </section>
     )
 }

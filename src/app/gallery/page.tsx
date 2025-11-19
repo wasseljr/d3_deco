@@ -1,29 +1,21 @@
 // app/gallery/page.tsx
 'use client';
 
-
-import  Footer  from '@/components/footer';
+import Footer from '@/components/footer';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination, Zoom } from 'swiper/modules';
+import { Navigation, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-import 'swiper/css/zoom';
-import { Monoton,Baumans } from "next/font/google";
+import { Monoton, Baumans } from 'next/font/google';
 
 import Image from 'next/image';
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-const monoton = Monoton({
-  subsets: ["latin"],
-  weight: "400",
-});
-const baumans =Baumans({
-  subsets: ["latin"],
-  weight:"400",
- });
 
+const monoton = Monoton({ subsets: ['latin'], weight: '400' });
+const baumans = Baumans({ subsets: ['latin'], weight: '400' });
 
 const allImages = [
   '/images/post1.png',
@@ -33,9 +25,6 @@ const allImages = [
   '/images/post5.png',
 ];
 
-/* -------------------------------------------------
-   Titles / descriptions (same order as allImages)
-   ------------------------------------------------- */
 const projectDetails = [
   { title: 'Post 1', description: 'A stunning visual that captures the essence of our first milestone project.' },
   { title: 'Post 2', description: 'Innovative design meets functional excellence in this showcase piece.' },
@@ -49,43 +38,30 @@ export default function GalleryPage() {
   const selected = selectedIdx !== null ? projectDetails[selectedIdx] : null;
 
   return (
-    <div className="flex flex-col min-h-screen">
-      {/* -------------------------------------------------
-          Header – fades out when a modal is open
-          ------------------------------------------------- */}
-      <AnimatePresence>
-        {!selected && (
-          <motion.div
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-x-0 top-0 z-40"
-          >
-            
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      
-      <main className="flex-1 container mx-auto px-4 py-8 pt-30">
-        <section className="mb-10 px-28">
-          <h1 className={`${monoton.className} text-4xl font-bold text-center mb-4`}>Gallery</h1>
-
-          <p className={` ${baumans.className} text-lg text-center text-muted-foreground`}>
-            🌟 Our Services :
-            We specialize in custom decoration, manufacturing, and design, both indoors and outdoors.
-            Our expertise combines modern design, high-quality materials, and professional finishing to bring your spaces to life and enhance your brand image.
+    <div className="min-h-screen bg-background">
+      {/* === NO HEADER – START FROM TOP === */}
+      <main className="container mx-auto px-4 py-8">
+        <section className="mb-10 px-4 md:px-28 text-center">
+          <h1 className={`${monoton.className} text-4xl font-bold mb-4`}>
+            Gallery
+          </h1>
+          <p className={`${baumans.className} text-lg text-muted-foreground`}>
+            Our Services : We specialize in custom decoration, manufacturing, and design,
+            both indoors and outdoors. Our expertise combines modern design,
+            high-quality materials, and professional finishing to bring your spaces to
+            life and enhance your brand image.
           </p>
         </section>
 
         <Swiper
-          modules={[Navigation, Pagination, Zoom]}
-          spaceBetween={20}
+          modules={[Navigation, Pagination]}
+          spaceBetween={24}
           slidesPerView={1}
           navigation
           pagination={{ clickable: true }}
           breakpoints={{
-            640: { slidesPerView: 2 },
+            0: { slidesPerView: 1 },
+            640: { slidesPerView: 1 },
             1024: { slidesPerView: 3 },
           }}
           className="pb-12"
@@ -93,15 +69,15 @@ export default function GalleryPage() {
           {allImages.map((src, idx) => (
             <SwiperSlide key={idx}>
               <div
-                className="cursor-pointer overflow-hidden rounded-lg shadow-md"
+                className="cursor-pointer overflow-hidden rounded-xl shadow-lg"
                 onClick={() => setSelectedIdx(idx)}
               >
                 <Image
                   src={src}
                   alt={`Gallery image ${idx + 1}`}
-                  width={800}
-                  height={600}
-                  className="object-cover w-full h-64 md:h-80 transition-transform duration-300 hover:scale-105"
+                  width={1200}
+                  height={900}
+                  className="w-full object-cover h-64 sm:h-72 lg:h-96 xl:h-[28rem] transition-transform duration-300 hover:scale-105"
                 />
               </div>
             </SwiperSlide>
@@ -109,56 +85,61 @@ export default function GalleryPage() {
         </Swiper>
       </main>
 
-      {/* -------------------------------------------------
-          Zoom-in modal (blurred image + description)
-          ------------------------------------------------- */}
-      <AnimatePresence>
-        {selected && (
+      {/* === MODAL (kept from before) === */}
+      {selected && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+          onClick={() => setSelectedIdx(null)}
+        >
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-            onClick={() => setSelectedIdx(null)}
+            initial={{ scale: 0.9 }}
+            animate={{ scale: 1 }}
+            exit={{ scale: 0.9 }}
+            className="relative w-full max-w-4xl bg-background rounded-lg shadow-2xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
           >
-            <motion.div
-              initial={{ scale: 0.9 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.9 }}
-              className="relative max-w-4xl w-full bg-background rounded-lg shadow-2xl overflow-hidden"
-              onClick={(e) => e.stopPropagation()}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="absolute top-3 right-3 z-10 text-white hover:bg-white/20"
+              onClick={() => setSelectedIdx(null)}
             >
-              <Button
-                variant="ghost"
-                size="icon"
-                className="absolute top-3 right-3 z-10"
-                onClick={() => setSelectedIdx(null)}
+              X
+            </Button>
+
+            <div className="relative w-full h-screen md:h-auto md:aspect-[3/4] overflow-hidden">
+              <Image
+                src={allImages[selectedIdx!]}
+                alt={selected.title}
+                fill
+                className="object-cover transition-filter duration-300"
+                id="modal-image"
+                priority
+              />
+
+              <div
+                className="group absolute inset-x-0 bottom-0 p-6 md:p-10 bg-gradient-to-t from-black/90 via-black/60 to-transparent text-white cursor-pointer"
+                onMouseEnter={() => {
+                  document.getElementById('modal-image')?.classList.add('blur-sm');
+                }}
+                onMouseLeave={() => {
+                  document.getElementById('modal-image')?.classList.remove('blur-sm');
+                }}
               >
-                X
-              </Button>
-
-              <div className="relative">
-                <Image
-                  src={allImages[selectedIdx!]}
-                  alt={selected.title}
-                  width={1200}
-                  height={800}
-                  className="w-full h-auto object-cover filter blur-sm"
-                />
-
-                <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white">
-                  <h2 className="text-2xl md:text-3xl font-bold mb-3 mt-">
-                    {selected.title}
-                  </h2>
-                  <p className="text-base md:text-lg max-w-xl mt-165">
-                    {selected.description}
-                  </p>
-                </div>
+                <h2 className="text-2xl md:text-4xl font-bold mb-2 transition-all duration-300 group-hover:text-yellow-400 group-hover:scale-105">
+                  {selected.title}
+                </h2>
+                <p className="text-sm md:text-lg max-w-2xl text-white/90 transition-all duration-300 group-hover:text-yellow-300 group-hover:scale-105">
+                  {selected.description}
+                </p>
               </div>
-            </motion.div>
+            </div>
           </motion.div>
-        )}
-      </AnimatePresence>
+        </motion.div>
+      )}
 
       <Footer />
     </div>
