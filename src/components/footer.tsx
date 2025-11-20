@@ -7,8 +7,8 @@ const links = [
         href: '/gallery',
     },
     {
-        title: 'Customers',
-        href: '/faq',
+        title: 'Contact us',
+        href: '/form',
     },
     {
         title: 'Help',
